@@ -1,0 +1,1 @@
+Word by word and packs: "Träumen" reads as der Traum, "ist" as sein, "einen" as ein, "zum" as zu; update the packs in Settings.

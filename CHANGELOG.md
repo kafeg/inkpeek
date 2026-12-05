@@ -4,6 +4,10 @@ What changed for people who use InkPeek. The version is `<major>.<minor>.<commit
 count, so every release has its own.
 
 ## 0.8 — 2026-10-25
+### 0.8.279 — 2026-12-05
+- Word by word: a capitalized word inside a sentence reads as written ("Träumen" → der Traum, not the verb träumen).
+- Packs: frequent words read right — "ist" is sein, "einen" a form of ein, "zum" and "vom" lead to zu and von (also
+  contractions in Italian, Portuguese, French, Spanish, Dutch). Update the packs in Settings to get it.
 ### 0.8.275 — 2026-11-10
 - Notes: the page arrows (◀ 51–100 of 214 ▶) are also under a long list, not only above it.
 ### 0.8.273 — 2026-11-04
