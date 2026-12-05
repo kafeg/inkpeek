@@ -1,4 +1,5 @@
-# kind	key	expected — head: the article's first line starts with; mean: it contains
+# kind	key	expected — head: the article's first line starts with; mean: it contains; read: a word inside a sentence,
+# as the card reads it (the headword spelled so, else a form spelled so), starts with
 head	Haus	das Haus
 head	gehen	gehen (geht, ging, ist gegangen)
 mean	Haus	дом
@@ -8,3 +9,7 @@ head	die	die — артикль der: ж. им./вин.
 head	das	das — артикль der: ср. им./вин.
 head	dem	dem — артикль der: м. дат.
 head	der	der — определённый артикль
+read	ist	sein
+read	einen	einen — ein: м. вин.
+read	zum	zu —
+read	Träumen	der Traum

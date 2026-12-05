@@ -1,6 +1,11 @@
-# kind	key	expected — head: the article's first line starts with; mean: it contains
+# kind	key	expected — head: the article's first line starts with; mean: it contains; read: a word inside a sentence,
+# as the card reads it (the headword spelled so, else a form spelled so), starts with
 head	Haus	das Haus
 mean	Haus	house
 mean	gehen	go
 head	die	die — article der: f. nom./acc.
 head	dem	dem — article der: m. dat.
+read	ist	sein
+read	einen	einen — ein: m. acc.
+read	zum	zum — to the
+read	Träumen	der Traum

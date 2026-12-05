@@ -1,7 +1,9 @@
-# kind	key	expected — form: the form leads to; gram: a grammar line; head: the first line starts with; mean: it contains
+# kind	key	expected — form: the form leads to; gram: a grammar line; head: the first line starts with; mean: it contains; read: a word inside a
+# sentence as the card reads it (the headword spelled so, else a form spelled so) starts with
 mean	perro	собака
 mean	casa	дом
 mean	agua	вода
 mean	libro	книга
 mean	manzana	яблоко
 form	casas	casa
+read	al	a —

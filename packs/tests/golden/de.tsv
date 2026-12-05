@@ -13,3 +13,6 @@ gram	gehen	past=ging
 gram	gehen	aux=sein
 gram	gehen	class=strong
 gram	kaufen	class=weak
+form	zum	zu
+form	vom	von
+form	einen	ein

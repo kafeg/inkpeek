@@ -170,6 +170,44 @@ class RelatedTest(unittest.TestCase):
         self.assertEqual("dem — артикль der: м. дат., ср. дат.", first("dem"))
         self.assertTrue(first("der").startswith("der — определённый артикль"))          # its own article stays
 
+    def test_determiner_table_of_a_form_record(self):
+        # de.wiktionary files "ein" and "einen" as forms, each with ein's whole table: "einen" is described as ein's form.
+        table = [{"form": "ein", "tags": ["nominative", "singular", "masculine"]}, {"form": "einen", "tags": ["accusative", "singular", "masculine"]},
+                 {"form": "einem", "tags": ["dative", "singular", "masculine"]}, {"form": "einem", "tags": ["dative", "singular", "neuter"]},
+                 {"form": "’nen", "tags": ["abbreviation"]}]
+        g = grammar.Grammar("de")
+        grammar.from_dewiktionary([rec("ein", "det", tags=["form-of"], forms=table), rec("einen", "det", tags=["form-of"], forms=table),
+                                   rec("einen", "verb", forms=[{"form": "eint", "tags": ["present"]}])], g)
+        self.assertEqual(["ein"], g.forms["einen"])
+        self.assertNotIn("’nen", g.forms)
+        ru = [rec("einen", "verb", senses=[{"glosses": ["объединять"]}]), rec("ein", "num", senses=[{"glosses": ["один"]}])]
+        arts, _, _ = dictionary.build("de", "ru", ru, g)
+        first = lambda w: re.sub(r"<[^>]+>", "", re.search(r'<p class="head">(.*?)</p>', arts[w]).group(1))  # noqa: E731
+        self.assertEqual("einen — ein: м. вин.", first("einen"))     # the article's form first, the verb after it
+        self.assertIn("объединять", arts["einen"])
+        self.assertEqual("ein — один", first("ein"))                 # the lemma keeps its own article
+
+    def test_contraction_stands_for_its_first_word(self):
+        g = grammar.Grammar("de")
+        grammar.from_enwiktionary([rec("zum", "contraction", senses=[{"glosses": ["contraction of zu + dem"], "tags": ["contraction", "alt-of"],
+                                                                     "alt_of": [{"word": "zu", "extra": "+ dem"}]}]),
+                                   rec("vorm", "contraction", senses=[{"tags": ["contraction"], "alt_of": [{"word": "vor and dem"}]}]),
+                                   rec("Colour", "noun", senses=[{"tags": ["alt-of"], "alt_of": [{"word": "Color"}]}])], g, fill=True)
+        self.assertEqual({"zum": ["zu"], "vorm": ["vor"]}, dict(g.forms))   # a spelling variant is not a contraction
+
+    def test_letters_and_affixes_are_not_words(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = os.path.join(d, "w")
+            mark = lambda m: f'<div><font class="grammar" color="green">{m}</font></div>'  # noqa: E731
+            stardict.write(base, {"ist": mark("suffix") + "Wortbildungselement<div>ист</div>", "ab": mark("prefix") + "x<div>от</div>",
+                                  "Haus": mark("noun, neutral") + "Gebäude<div>дом</div>"})
+            self.assertEqual({"Haus": ("noun, neutral", ["дом"])}, dictionary.wikdict_articles(base))
+        recs = [dict(word="в", pos="character", senses=[{"glosses": ["The third letter of the Bulgarian alphabet"]}]),
+                dict(word="в", pos="prep", senses=[{"glosses": ["in, at"]}]), dict(word="eines", pos="suffix", senses=[{"glosses": ["x"]}])]
+        arts, _, _ = dictionary.build("bg", "en", recs, grammar.Grammar("bg"))
+        self.assertEqual(["в"], list(arts))
+        self.assertNotIn("letter", arts["в"])
+
     def test_coverage(self):
         import tempfile
         with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:

@@ -92,6 +92,8 @@ def from_dewiktionary(records, g):
     """German from de.wiktionary: gender, plural, genitive, the conjugation table, and every form."""
     for r in records:
         w, pos, tags = r["word"], r.get("pos"), r.get("tags", [])
+        if pos == "det":                           # also a form's record ("einen") with its lemma's whole table
+            _determiner(r, g)
         if "form-of" in tags:
             for s in r.get("senses", []):
                 if SKIP_SENSE & set(s.get("tags", [])):
@@ -133,11 +135,22 @@ def from_dewiktionary(records, g):
                 if "superlative" in t:
                     _add(L.sup, x)
                 g.form(re.sub(r"^am ", "", x), w)
-            elif pos == "det" and t:                # an article's table: a form for each gender, number and case
-                g.form(x, w)
-                g.tagged[x].append((w, frozenset(t)))
+            elif pos == "det":
+                continue
             elif t and not t & SKIP_FORM:
                 g.form(x, w)
+
+
+def _determiner(r, g):
+    """An article's table, a form for each gender, number and case: each form → its lemma, the table's masculine
+    nominative singular ("einen" → "ein"), and its tags for the form's own description."""
+    rows = [(f.get("form", ""), set(f.get("tags", []))) for f in r.get("forms", [])]
+    rows = [(x, t) for x, t in rows if x and t and not t & {"obsolete", "archaic"} and not t & SKIP_FORM - GENDER.keys()]
+    lemma = next((x for x, t in rows if {"nominative", "singular", "masculine"} <= t), r["word"])
+    for x, t in rows:
+        g.form(x, lemma)
+        if x != lemma:
+            g.tagged[x].append((lemma, frozenset(t)))
 
 
 def from_enwiktionary(records, g, irregular_category=None, fill=False):
@@ -145,6 +158,13 @@ def from_enwiktionary(records, g, irregular_category=None, fill=False):
     for r in records:
         w, pos, ss = r["word"], r.get("pos"), r.get("senses", [])
         cats = set(r.get("categories", [])) | {c for s in ss for c in s.get("categories", [])}
+        # A contraction stands for its first word, the one Wiktionary links: "zum" (zu + dem) → zu, "nel" ("in il") → in.
+        for s in ss:
+            if "contraction" in s.get("tags", []) and not SKIP_SENSE & set(s.get("tags", [])):
+                for x in s.get("alt_of") or []:
+                    first = (x.get("word") or "").split()
+                    if first and first[0] != w:
+                        g.form(w, first[0], table=False)
         forms_of = [s for s in ss if "form_of" in s]
         for s in forms_of:
             if SKIP_SENSE & set(s.get("tags", [])):

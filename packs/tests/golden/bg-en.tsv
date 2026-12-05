@@ -1,6 +1,9 @@
-# kind	key	expected — form: the form leads to; gram: a grammar line; head: the first line starts with; mean: it contains
+# kind	key	expected — form: the form leads to; gram: a grammar line; head: the first line starts with; mean: it contains; read: a word inside a
+# sentence as the card reads it (the headword spelled so, else a form spelled so) starts with
 mean	вода	water
 mean	къща	house
 mean	книга	book
 mean	куче	dog
 mean	град	city
+read	в	в — going inside
+read	и	и — and

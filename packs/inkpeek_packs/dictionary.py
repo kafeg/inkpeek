@@ -25,6 +25,10 @@ ABBREVIATIONS = {v.split("/")[-1].split()[-1] for lab in LABELS.values() for v i
 PERFECT = {"sein": "ist", "haben": "hat"}  # German Perfekt: the auxiliary's 3rd person
 CASES = ("nominative", "accusative", "dative", "genitive")
 DETERMINERS = {"det", "article"}
+# Not words of a text: a letter's name (Bulgarian "в" is "in", not "the third letter") and affixes, which WikDict and
+# some records write without their hyphen ("-ist" as "ist", a form of "sein").
+AFFIXES = ("suffix", "prefix", "infix", "interfix", "circumfix", "affix")
+NOT_WORDS = {"character", "letter", *AFFIXES}
 
 
 def determiner(tagged, x, y):
@@ -161,14 +165,15 @@ def translations(records, y):
 
 
 def wikdict_articles(base):
-    """WikDict: headword → (grammar mark, translations); translations are its plain <div> lines."""
+    """WikDict: headword → (grammar mark, translations); translations are its plain <div> lines. No affixes."""
     out = {}
     for w, a in stardict.Reader(base).words:
         tr = [html.unescape(t).strip() for t in re.findall(r"<div>([^<]+)</div>", a)]
         tr = [t for t in dict.fromkeys(tr) if t]
-        if tr:
-            m = re.search(r'class="grammar"[^>]*>([^<]+)<', a)
-            out[w] = (m.group(1).strip() if m else "", tr)
+        m = re.search(r'class="grammar"[^>]*>([^<]+)<', a)
+        gram = m.group(1).strip() if m else ""
+        if tr and not gram.startswith(AFFIXES):
+            out[w] = (gram, tr)
     return out
 
 
@@ -178,7 +183,7 @@ def build(x, y, records, grammar, wikdict_base=None, tables=None):
     blocks = {w: list(b) for w, b in (tables or {}).items()}
     stats = {"tables": len(blocks)}
     for r in records:
-        ss = senses(r)
+        ss = senses(r) if r.get("pos") not in NOT_WORDS else None
         if ss:
             blocks.setdefault(r["word"], []).append((r.get("pos"), ss))
     stats["wiktionary"] = len(blocks) - stats["tables"]

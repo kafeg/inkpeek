@@ -42,15 +42,22 @@ class GoldenTest(unittest.TestCase):
             if not os.path.exists(gfile):
                 continue
             arts, forms = load(name)
+
+            def head(w):
+                first = re.search(r'<p class="head">(.*?)</p>', arts.get(w, ""))
+                return html.unescape(re.sub(r"<[^>]+>", "", first.group(1))) if first else ""
             for kind, word, want in rows(gfile):
                 with self.subTest(pack=name, kind=kind, word=word):
                     if kind == "form":
                         self.assertIn(want, forms.get(word, []))
                     elif kind == "gram":
                         self.assertIn(want, arts.get(word, "").replace("\t", "\n").splitlines())
+                    elif kind == "read":
+                        # A word inside a sentence, as the card reads it: the headword spelled so, else a form spelled so.
+                        lines = [head(word)] if word in arts else [head(w) for w in forms.get(word, [])]
+                        self.assertTrue(any(t.startswith(want) for t in lines), lines)
                     else:
-                        first = re.search(r'<p class="head">(.*?)</p>', arts.get(word, ""))
-                        text = html.unescape(re.sub(r"<[^>]+>", "", first.group(1))) if first else ""
+                        text = head(word)
                         (self.assertTrue(text.startswith(want), text) if kind == "head" else self.assertIn(want, text))
 
 
