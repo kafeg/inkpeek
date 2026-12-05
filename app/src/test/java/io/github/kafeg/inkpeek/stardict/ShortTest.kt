@@ -24,6 +24,9 @@ class ShortTest {
             "<div><font class=\"grammar\">verb</font></div><ol><li><div>идти</div></li><li><div>ехать</div></li></ol>"
         assertEquals("очередь", shortMeaning(go, "go"))
         assertEquals("идти, ехать", shortMeaning(go, "go", "verb"))
+        // No part of speech: each sense is a definition in the word's own language, then its translations.
+        val zum = "<div>/<font color=\"gray\">t͡sʊm</font>/<br>\n<ol><li>Kurzform von „zu dem“<div>to the</div></li><li>Kurzform von „zu einem“<div>to a</div></li></ol></div>"
+        assertEquals("to the", shortMeaning(zum, "zum"))
         // Mueller
         assertEquals("от go 1", shortMeaning("[went] _p. от go 1", "went"))
         assertEquals("идти, ходить", shortMeaning("[gəu] 1. _v. (went - gone) 1&gt; идти, ходить; быть в движении", "go"))

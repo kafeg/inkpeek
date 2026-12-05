@@ -11,8 +11,8 @@ import java.text.Normalizer
 import java.util.Locale
 import java.util.zip.GZIPInputStream
 
-/** One headword hit: the word as written in the dictionary and its article. */
-data class Hit(val word: String, val html: String)
+/** One headword hit: the word as written in the dictionary and its article; [exact]: its headword or a form of it is spelled as asked. */
+data class Hit(val word: String, val html: String, val exact: Boolean = false)
 
 fun normKey(s: String): String =
     Normalizer.normalize(s, Normalizer.Form.NFC).replace("­", "").trim().lowercase(Locale.ROOT)
@@ -127,18 +127,18 @@ class StarDict(ifoFile: File, workRoot: File) {
             b.position(p + 1); offs[i] = if (offset64) b.long else b.int.toLong() and 0xFFFFFFFFL; sizes[i] = b.int; p = b.position()
         }
         fun word(i: Int): String { var e = wordAt[i]; while (idx[e] != 0.toByte()) e++; return String(idx, wordAt[i], e - wordAt[i], Charsets.UTF_8) }
-        fun tag(key: String, w: Int) = key + '\u0000' + Integer.toHexString(w)
+        fun tag(spelled: String, w: Int) = normKey(spelled) + '\u0000' + spelled + '\u0000' + Integer.toHexString(w)
         val syn = readMaybeGz("$base.syn")
         var synN = 0
         if (syn != null) { p = 0; while (p < syn.size) { while (syn[p] != 0.toByte()) p++; p += 5; synN++ } }
         val keys = arrayOfNulls<String>(n + synN); var k = 0
-        for (i in 0 until n) keys[k++] = tag(normKey(word(i)), i)
+        for (i in 0 until n) keys[k++] = tag(word(i), i)
         if (syn != null) {
             val s = ByteBuffer.wrap(syn); p = 0
             repeat(synN) {
                 val start = p; while (syn[p] != 0.toByte()) p++
                 val form = String(syn, start, p - start, Charsets.UTF_8); s.position(p + 1); val w = s.int; p = s.position()
-                if (w in 0 until n) keys[k++] = tag(normKey(form), w)
+                if (w in 0 until n) keys[k++] = tag(form, w)
             }
         }
         val all = keys.copyOf(k).requireNoNulls(); java.util.Arrays.sort(all)
@@ -147,10 +147,11 @@ class StarDict(ifoFile: File, workRoot: File) {
             var prev: String? = null
             for (t in all) {
                 if (t == prev) continue; prev = t
-                val cut = t.lastIndexOf('\u0000'); val w = Integer.parseInt(t.substring(cut + 1), 16)
-                val kb = t.substring(0, cut).toByteArray(); val wb = word(w).toByteArray()
+                val a = t.indexOf('\u0000'); val b = t.lastIndexOf('\u0000'); val w = Integer.parseInt(t.substring(b + 1), 16)
+                val kb = t.substring(0, a).toByteArray(); val wb = word(w).toByteArray(); val sb = t.substring(a + 1, b).takeIf { it != t.substring(0, a) }.orEmpty().toByteArray() // empty: as the key
                 pos[count++] = o.size()
-                o.writeShort(kb.size); o.write(kb); o.writeShort(wb.size); o.write(wb); o.writeLong(offs[w]); o.writeInt(sizes[w])
+                o.writeShort(kb.size); o.write(kb); o.writeShort(wb.size); o.write(wb); o.writeShort(sb.size); o.write(sb)
+                o.writeLong(offs[w]); o.writeInt(sizes[w])
             }
         }
         val tmp = File(workDir, "index.tmp")
@@ -188,17 +189,20 @@ class StarDict(ifoFile: File, workRoot: File) {
         // case ("lag" is a form of "liegen" before the noun "Lag"; "Häuser" leads to "Haus").
         val q = query.trim()
         val lower = q.lowercase().takeIf { it != q }
-        class E(val word: String, val off: Long, val size: Int)
+        class E(val word: String, val spelled: String, val off: Long, val size: Int)
         val all = ArrayList<E>(); var i = first
         while (i < n && keyAt(i) == key) {
             var p = blob + m.getInt(8 + 4 * i)
             val kl = m.getShort(p).toInt() and 0xFFFF; p += 2 + kl
             val wl = m.getShort(p).toInt() and 0xFFFF; val word = str(m, p + 2, wl); p += 2 + wl
-            all += E(word, m.getLong(p), m.getInt(p + 8)); i++
+            val sl = m.getShort(p).toInt() and 0xFFFF; val spelled = if (sl == 0) key else str(m, p + 2, sl); p += 2 + sl
+            all += E(word, spelled, m.getLong(p), m.getInt(p + 8)); i++
         }
+        // "Träumen" is a form of "Traum" spelled as asked, and the verb "träumen" only in another case.
+        val exact = all.filter { it.spelled == q }.map { it.off }.toSet()
         val best = all.distinctBy { it.off }.sortedBy { e -> when { e.word == q -> 0; e.word == lower -> 1; !e.word.equals(q, true) -> 2; else -> 3 } }.take(8)
         val d = dict()
-        return best.map { Hit(it.word, Article.toHtml(d.read(it.off, it.size), types)) }.distinctBy { it.html }
+        return best.map { Hit(it.word, Article.toHtml(d.read(it.off, it.size), types), it.off in exact) }.distinctBy { it.html }
     }
 
     private fun str(m: MappedByteBuffer, p: Int, len: Int): String {
@@ -206,7 +210,7 @@ class StarDict(ifoFile: File, workRoot: File) {
     }
 
     companion object {
-        private const val MAGIC = 0x49504B32 // "IPK2"
+        private const val MAGIC = 0x49504B33 // "IPK3": each key with its spelling in the dictionary
         /** A dictionary's files: <base> and one of these. */
         val EXT = listOf(".ifo", ".idx", ".idx.gz", ".dict", ".dict.dz", ".syn", ".syn.dz")
         private val BUILDING = java.util.concurrent.ConcurrentHashMap<String, Any>()

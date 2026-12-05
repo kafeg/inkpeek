@@ -129,7 +129,7 @@ class Library(private val packRoot: File, private val ownRoots: List<File>, priv
      * Word-by-word help for a phrase or passage: each distinct word with its base form's first line. Only
      * dictionaries that know most of the text count (so an English dictionary does not explain German "aus" as "AU");
      * among them a pack into [answer] wins, then the one that knows more words of this text; an own dictionary gives its
-     * first meaning.
+     * first meaning. A word spelled as in the text comes first: "Träumen" inside a sentence is "Traum", not "träumen".
      */
     fun gloss(text: String, answer: String, limit: Int = 60, dicts: List<StarDict> = all()): List<Gloss> { // once: every lookup would scan the folders again
         val all = WORD.findAll(text).toList()
@@ -151,7 +151,7 @@ class Library(private val packRoot: File, private val ownRoots: List<File>, priv
         val top = known.values.maxOrNull() ?: 0
         return words.map { w ->
             found.getValue(w).filter { (d, _) -> (known[d.id] ?: 0) * 2 >= top }
-                .mapNotNull { (d, hits) -> head(hits.first())?.let { d to it } }
+                .mapNotNull { (d, hits) -> head(hits.firstOrNull { it.exact } ?: hits.first())?.let { d to it } }
                 .filter { it.second.meaning.isNotBlank() }
                 .sortedWith(compareBy({ it.first.answer != answer }, { -(known[it.first.id] ?: 0) }))
                 .firstOrNull()?.let { (_, h) -> Gloss(w, h) } ?: Gloss(w, null)

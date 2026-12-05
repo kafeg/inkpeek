@@ -79,6 +79,19 @@ class LibraryTest {
         assertEquals("мужчина", library().gloss("Da kam der Er", "ru").first { it.word == "Er" }.meaning)
     }
 
+    @Test fun glossTakesTheFormSpelledAsInTheText() {
+        val root = Files.createTempDirectory("packs").toFile()
+        pack(root, "dict-de-ru", mapOf("träumen" to "<b>träumen</b> (träumt, träumte, hat geträumt) — видеть во сне",
+            "Traum" to "<b>der Traum</b> (Traumes, мн. Träume) — сон", "aus" to "<b>aus</b> — из"), mapOf("Träumen" to "Traum", "träume" to "träumen"))
+        val lib = Library(root, emptyList(), File(root, "work")).also { l -> l.found().forEach { it.prepare() } }
+        // A noun's form inside a sentence: its capital is the spelling, not the verb in another case.
+        assertEquals("Traum", lib.gloss("aus Träumen", "ru").first { it.word == "Träumen" }.base)
+        // A sentence's first word: in lower case first, as before.
+        assertEquals("träumen", lib.gloss("Träumen ist schön", "ru").first().base)
+        // The card of a word alone keeps its order: the headword in another case before a form.
+        assertEquals(listOf("träumen", "Traum"), lib.lookup("Träumen", "ru").single().second.map { it.word })
+    }
+
     /** A KOReader-like dictionary: plain articles, no pack first line, no languages in its folder name. */
     private fun mueller(dir: File) = pack(dir, "Mueller", mapOf("Haus" to "дом; здание", "Katze" to "кошка"), article = { "<b>Haus</b><br>1. $it" })
 

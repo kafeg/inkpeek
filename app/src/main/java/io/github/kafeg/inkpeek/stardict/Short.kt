@@ -23,7 +23,10 @@ fun shortMeaning(html: String, headword: String, pos: String? = null): String {
         .replace(Regex("(^|\\s)\\d+>\\s*"), " ").replace(Regex("\\s+"), " ").trim()
         .replace(Regex("^\\([^)]*\\)\\s*"), "").substringBefore(';').trim().take(90) // first sense only; "(full form)" is a note
     // Wiktionary and most HTML dictionaries keep senses in <ol><li>; transcription and forms come before it in <ul>.
-    Regex("(?is)<ol[^>]*>.*?<li[^>]*>(.*?)(</li>|<ol|<ul)").findAll(html).map { clean(plain(it.groupValues[1])) }
+    // WikDict: a sense's definition in the word's own language, then its translations in <div>s — those are the meaning.
+    fun sense(li: String) = Regex("<div>([^<]+)</div>").findAll(li).map { it.groupValues[1].trim() }.filter { it.isNotEmpty() }
+        .distinct().take(3).joinToString(", ").ifEmpty { clean(plain(li)) }
+    Regex("(?is)<ol[^>]*>.*?<li[^>]*>(.*?)(</li>|<ol|<ul)").findAll(html).map { sense(it.groupValues[1]) }
         .firstOrNull { it.length > 1 }?.let { return it }
     // A leading [transcription] is not a sense (Mueller: "[went] _p. от go 1").
     val lines = plain(html).lines().map { it.trim().replace(Regex("^\\[[^]]*]\\s*"), "") }.filter { it.length > 1 }

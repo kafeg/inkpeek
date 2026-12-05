@@ -283,7 +283,10 @@ same card for the same text and dictionaries.
 - **Word by word** (phrases, step 4): words are `\p{L}[\p{L}'’]*(?:\p{Pd}+\p{L}[\p{L}'’]*)*` (dashes only between
   letters: `Haus- und` gives `Haus`). A dashed word goes whole; no dictionary knows it → its dash variants as in step
   2 (the row: the word as written, the variant's line); none → its parts in its place (`half-asleep` → `half`,
-  `asleep`). A word already in the list is not repeated.
+  `asleep`). A word already in the list is not repeated. A sentence's first word is looked up in lower case first;
+  any other word takes, in each dictionary, the entry spelled exactly as in the text (a headword or a form in `.syn`)
+  before one that matches only in another case: `aus unruhigen Träumen` → `Traum` (the form `Träumen`), not the verb
+  `träumen`; a word alone on a card keeps the dictionary's order.
 
 Cases: `tests/lookup/selection.tsv` (title, query, kind; no dictionary needed) and `tests/lookup/dashes.tsv` (with
 a dictionary). UTF-8, one case a line, `#` a comment, tab-separated:
