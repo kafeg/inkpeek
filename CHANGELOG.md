@@ -4,6 +4,9 @@ What changed for people who use InkPeek. The version is `<major>.<minor>.<commit
 count, so every release has its own.
 
 ## 0.8 — 2026-10-25
+### 0.8.281 — 2026-12-08
+- AI: Gemini models whose thinking cannot be turned off ("Thinking can't be disabled for this model") answer instead of
+  showing the error; Gemini's error messages are shown as text. Thanks to barisheracleion-bot.
 ### 0.8.279 — 2026-12-05
 - Word by word: a capitalized word inside a sentence reads as written ("Träumen" → der Traum, not the verb träumen).
 - Packs: frequent words read right — "ist" is sein, "einen" a form of ein, "zum" and "vom" lead to zu and von (also
