@@ -1,0 +1,1 @@
+A capitalized noun form opens its noun first: "Wegen" shows der Weg, then wegen on a second line.

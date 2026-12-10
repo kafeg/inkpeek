@@ -4,6 +4,9 @@ What changed for people who use InkPeek. The version is `<major>.<minor>.<commit
 count, so every release has its own.
 
 ## 0.8 — 2026-10-25
+### 0.8.283 — 2026-12-10
+- A capitalized noun form inside a sentence opens its noun first: "Wegen" shows der Weg, then the word wegen on a second
+  line ("Morgen": der Morgen, then morgen).
 ### 0.8.281 — 2026-12-08
 - AI: Gemini models whose thinking cannot be turned off ("Thinking can't be disabled for this model") answer instead of
   showing the error; Gemini's error messages are shown as text. Thanks to barisheracleion-bot.
