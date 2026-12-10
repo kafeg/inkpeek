@@ -187,6 +187,22 @@ class RelatedTest(unittest.TestCase):
         self.assertIn("объединять", arts["einen"])
         self.assertEqual("ein — один", first("ein"))                 # the lemma keeps its own article
 
+    def test_possessive_forms_are_described_by_en_determiner_table(self):
+        # de.wiktionary files "sein" (his) as a pronoun; en.wiktionary as a determiner with its table: "seinem" is its form.
+        table = [{"form": "sein", "tags": ["masculine", "nominative", "singular"]}, {"form": "seine", "tags": ["feminine", "nominative", "singular"]},
+                 {"form": "seinem", "tags": ["dative", "masculine", "singular"]}, {"form": "seinem", "tags": ["dative", "neuter", "singular"]},
+                 {"form": "ihr", "tags": ["feminine"]}, {"form": "no-table-tags", "tags": ["table-tags"]}]
+        g = grammar.Grammar("de")
+        grammar.from_dewiktionary([rec("sein", "verb", forms=[{"form": "ist", "tags": ["present"]}])], g)
+        grammar.from_enwiktionary([rec("sein", "det", forms=table, senses=[{"glosses": ["his"]}])], g, fill=True)
+        self.assertEqual(["sein"], g.forms["seinem"])
+        self.assertNotIn("ihr", g.forms)                              # a row with no case is not a form
+        en = [rec("sein", "verb", senses=[{"glosses": ["to be"]}]), rec("sein", "det", senses=[{"glosses": ["his"]}, {"glosses": ["its"]}])]
+        arts, _, _ = dictionary.build("de", "en", en, g)
+        first = lambda w: re.sub(r"<[^>]+>", "", re.search(r'<p class="head">(.*?)</p>', arts[w]).group(1))  # noqa: E731
+        self.assertEqual("seinem — sein (his): m. dat., n. dat.", first("seinem"))   # not the verb's line
+        self.assertTrue(first("sein").startswith("sein — to be"))                  # the lemma keeps its own order
+
     def test_contraction_stands_for_its_first_word(self):
         g = grammar.Grammar("de")
         grammar.from_enwiktionary([rec("zum", "contraction", senses=[{"glosses": ["contraction of zu + dem"], "tags": ["contraction", "alt-of"],

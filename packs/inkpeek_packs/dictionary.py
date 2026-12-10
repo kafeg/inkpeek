@@ -25,15 +25,17 @@ ABBREVIATIONS = {v.split("/")[-1].split()[-1] for lab in LABELS.values() for v i
 PERFECT = {"sein": "ist", "haben": "hat"}  # German Perfekt: the auxiliary's 3rd person
 CASES = ("nominative", "accusative", "dative", "genitive")
 DETERMINERS = {"det", "article"}
+FORM_LINE = "det-form"  # a determiner's form described by its table: one line as it is
 # Not words of a text: a letter's name (Bulgarian "в" is "in", not "the third letter") and affixes, which WikDict and
 # some records write without their hyphen ("-ist" as "ist", a form of "sein").
 AFFIXES = ("suffix", "prefix", "infix", "interfix", "circumfix", "affix")
 NOT_WORDS = {"character", "letter", *AFFIXES}
 
 
-def determiner(tagged, x, y):
-    """A determiner's form described by its table, in the answer language: "артикль der: ж. им./вин., мн. им./вин.".
-    The answer Wiktionary's article of the lemma ("der") describes its masculine form, not this one."""
+def determiner(tagged, x, y, meaning=lambda lemma: ""):
+    """A determiner's form described by its table, in the answer language: "артикль der: ж. им./вин., мн. им./вин.",
+    "sein (his): m. dat., n. dat." ([meaning]: the lemma's as a determiner). The answer Wiktionary's article of the
+    lemma ("der") describes its masculine form, not this one."""
     lab = LABELS.get(y, LABELS["en"])
     lemmas = [lm for lm, _ in tagged]
     lemma = ARTICLE.get(x, {}).get("m") if ARTICLE.get(x, {}).get("m") in lemmas else lemmas[0]
@@ -45,8 +47,10 @@ def determiner(tagged, x, y):
     segs = [f"{lab[k]} " + "/".join(lab[c] for c in CASES if c in groups[k]) for k in ("m", "f", "n", "pl") if groups.get(k)]
     if not segs:
         return None
-    kind = lab["article"] + " " if lemma in ARTICLE.get(x, {}).values() else ""
-    return f"{kind}{lemma}: {', '.join(segs)}"
+    if lemma in ARTICLE.get(x, {}).values():
+        return f"{lab['article']} {lemma}: {', '.join(segs)}"
+    m = meaning(lemma)
+    return f"{lemma}{f' ({m})' if m else ''}: {', '.join(segs)}"
 
 
 def header(word, lemma, x, y):
@@ -195,17 +199,18 @@ def build(x, y, records, grammar, wikdict_base=None, tables=None):
                 blocks[w] = [(pos, [(t, []) for t in tr[:8]])]
                 stats["wikdict"] += 1
     # A determiner's form ("das", "dem") gets its own description first, unless its own article is one already.
+    dets = {w: _short([ss[0][0] for p, ss in bs if p in DETERMINERS and ss]) for w, bs in blocks.items()}
     for f, tagged in grammar.tagged.items():
         if not any(p in DETERMINERS for p, _ in blocks.get(f, [])):
-            d = determiner(tagged, x, y)
+            d = determiner(tagged, x, y, lambda lemma: dets.get(lemma, ""))
             if d:
-                blocks[f] = [("det", [(d, [])])] + blocks.get(f, [])
+                blocks[f] = [(FORM_LINE, [(d, [])])] + blocks.get(f, [])
     articles, firsts = {}, []
     for w, bs in blocks.items():
         parts = []
         for pos, ss in bs:
             head, tail = header(w, grammar.lemmas.get((w, pos)), x, y)
-            first = _head_html(head, tail) + " — " + html.escape(_short([g for g, _ in ss]))
+            first = _head_html(head, tail) + " — " + html.escape(ss[0][0] if pos == FORM_LINE else _short([g for g, _ in ss]))
             body = "".join(f"<li>{html.escape(g)}" + "".join(f"<br><small>◆ {html.escape(e)}</small>" for e in ex) + "</li>" for g, ex in ss)
             parts.append(f'<p class="head">{first}</p><ol>{body}</ol>')
             firsts.append(len(re.sub(r"<[^>]+>", "", html.unescape(first))))

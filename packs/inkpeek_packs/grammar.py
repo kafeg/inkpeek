@@ -4,6 +4,7 @@ import re
 from collections import defaultdict
 
 GENDER = {"masculine": "m", "feminine": "f", "neuter": "n"}
+CASES = {"nominative", "genitive", "dative", "accusative"}
 # Forms of the tables' machinery, not of the word.
 TABLE_TAGS = {"table-tags", "inflection-template", "class", "romanization", "auxiliary"}
 # Forms that are not a usable spelling of the word, or a word of their own.
@@ -145,7 +146,7 @@ def _determiner(r, g):
     """An article's table, a form for each gender, number and case: each form → its lemma, the table's masculine
     nominative singular ("einen" → "ein"), and its tags for the form's own description."""
     rows = [(f.get("form", ""), set(f.get("tags", []))) for f in r.get("forms", [])]
-    rows = [(x, t) for x, t in rows if x and t and not t & {"obsolete", "archaic"} and not t & SKIP_FORM - GENDER.keys()]
+    rows = [(x, t) for x, t in rows if x and t & CASES and not t & {"obsolete", "archaic"} and not t & SKIP_FORM - GENDER.keys()]
     lemma = next((x for x, t in rows if {"nominative", "singular", "masculine"} <= t), r["word"])
     for x, t in rows:
         g.form(x, lemma)
@@ -158,6 +159,9 @@ def from_enwiktionary(records, g, irregular_category=None, fill=False):
     for r in records:
         w, pos, ss = r["word"], r.get("pos"), r.get("senses", [])
         cats = set(r.get("categories", [])) | {c for s in ss for c in s.get("categories", [])}
+        # German: de.wiktionary files possessives (sein, ihr, unser) as pronouns, en.wiktionary as determiners with a table.
+        if fill and pos in ("det", "article"):
+            _determiner(r, g)
         # A contraction stands for its first word, the one Wiktionary links: "zum" (zu + dem) → zu, "nel" ("in il") → in.
         for s in ss:
             if "contraction" in s.get("tags", []) and not SKIP_SENSE & set(s.get("tags", [])):
