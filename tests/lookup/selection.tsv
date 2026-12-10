@@ -22,3 +22,9 @@ he	(s)he	word	(s)he	(s)he
 he	(s)he,	word	(s)he	(s)he	
 Häuser	Häuser,	word	Häuser	Häuser	Häuser
 Haus	Haus­	word	Haus	Haus	Haus
+# A capitalised word: a form spelled so first, then the lower-case headword as a line of its own; inside a phrase the form.
+Weg|wegen|Wegen>Weg	Wegen	word	Wegen	Wegen	Weg|wegen
+Morgen|morgen	Morgen	word	Morgen	Morgen	Morgen|morgen
+verdammt|verdammen|verdammt>verdammen	Verdammt!	word	Verdammt	Verdammt	verdammt
+lag|liegen|Lag|lag>liegen	lag	word	lag	lag	lag
+aus|Traum|träumen|Träumen>Traum	aus Träumen	phrase	aus Träumen	aus Träumen	aus|Träumen=Traum

@@ -11,8 +11,8 @@ import java.text.Normalizer
 import java.util.Locale
 import java.util.zip.GZIPInputStream
 
-/** One headword hit: the word as written in the dictionary and its article; [exact]: its headword or a form of it is spelled as asked. */
-data class Hit(val word: String, val html: String, val exact: Boolean = false)
+/** One headword hit: the word as written in the dictionary and its article. */
+data class Hit(val word: String, val html: String)
 
 fun normKey(s: String): String =
     Normalizer.normalize(s, Normalizer.Form.NFC).replace("­", "").trim().lowercase(Locale.ROOT)
@@ -184,9 +184,10 @@ class StarDict(ifoFile: File, workRoot: File) {
         }
         if (first < 0) return emptyList()
         // All entries for the key (cheap: headwords only), then the best 8 get their articles read.
-        // Order: the word as written (same case) > a capitalised word as its lower-case headword (a sentence's first word:
-        // "Verdammt!" is the adjective, not a form of "verdammen") > a form of another word (.syn) > the word in another
-        // case ("lag" is a form of "liegen" before the noun "Lag"; "Häuser" leads to "Haus").
+        // Order: the word as written (same case) > a form spelled as written ("Wegen" is der Weg's, before "wegen") > a
+        // capitalised word as its lower-case headword (a sentence's first word: "Verdammt!" is the adjective, not a form of
+        // "verdammen") > a form of another word (.syn) > the word in another case ("lag" is a form of "liegen" before the
+        // noun "Lag"; "Häuser" leads to "Haus").
         val q = query.trim()
         val lower = q.lowercase().takeIf { it != q }
         class E(val word: String, val spelled: String, val off: Long, val size: Int)
@@ -198,11 +199,12 @@ class StarDict(ifoFile: File, workRoot: File) {
             val sl = m.getShort(p).toInt() and 0xFFFF; val spelled = if (sl == 0) key else str(m, p + 2, sl); p += 2 + sl
             all += E(word, spelled, m.getLong(p), m.getInt(p + 8)); i++
         }
-        // "Träumen" is a form of "Traum" spelled as asked, and the verb "träumen" only in another case.
         val exact = all.filter { it.spelled == q }.map { it.off }.toSet()
-        val best = all.distinctBy { it.off }.sortedBy { e -> when { e.word == q -> 0; e.word == lower -> 1; !e.word.equals(q, true) -> 2; else -> 3 } }.take(8)
+        val best = all.distinctBy { it.off }.sortedBy { e ->
+            when { e.word == q -> 0; e.off in exact -> 1; e.word == lower -> 2; !e.word.equals(q, true) -> 3; else -> 4 }
+        }.take(8)
         val d = dict()
-        return best.map { Hit(it.word, Article.toHtml(d.read(it.off, it.size), types), it.off in exact) }.distinctBy { it.html }
+        return best.map { Hit(it.word, Article.toHtml(d.read(it.off, it.size), types)) }.distinctBy { it.html }
     }
 
     private fun str(m: MappedByteBuffer, p: Int, len: Int): String {

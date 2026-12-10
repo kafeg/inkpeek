@@ -88,8 +88,12 @@ class LibraryTest {
         assertEquals("Traum", lib.gloss("aus Träumen", "ru").first { it.word == "Träumen" }.base)
         // A sentence's first word: in lower case first, as before.
         assertEquals("träumen", lib.gloss("Träumen ist schön", "ru").first().base)
-        // The card of a word alone keeps its order: the headword in another case before a form.
-        assertEquals(listOf("träumen", "Traum"), lib.lookup("Träumen", "ru").single().second.map { it.word })
+        // A card: the form spelled as written first, then the lower-case headword as a line of its own.
+        val hits = lib.lookup("Träumen", "ru").single().second
+        assertEquals(listOf("Traum", "träumen"), hits.map { it.word })
+        assertEquals(listOf("Traum", "träumen"), readings(hits, "Träumen").map { it.word })
+        // A lower-case word: one line, its headword.
+        assertEquals(listOf("träumen"), readings(lib.lookup("träume", "ru").single().second, "träume").map { it.word })
     }
 
     /** A KOReader-like dictionary: plain articles, no pack first line, no languages in its folder name. */

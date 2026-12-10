@@ -151,7 +151,7 @@ class Library(private val packRoot: File, private val ownRoots: List<File>, priv
         val top = known.values.maxOrNull() ?: 0
         return words.map { w ->
             found.getValue(w).filter { (d, _) -> (known[d.id] ?: 0) * 2 >= top }
-                .mapNotNull { (d, hits) -> head(hits.firstOrNull { it.exact } ?: hits.first())?.let { d to it } }
+                .mapNotNull { (d, hits) -> head(hits.first())?.let { d to it } }
                 .filter { it.second.meaning.isNotBlank() }
                 .sortedWith(compareBy({ it.first.answer != answer }, { -(known[it.first.id] ?: 0) }))
                 .firstOrNull()?.let { (_, h) -> Gloss(w, h) } ?: Gloss(w, null)
@@ -176,6 +176,11 @@ private val DASH = Regex("(?<=\\p{L})\\p{Pd}+(?=\\p{L})")
 /** An article's first line: a pack's own, else "word — its first meaning" (other dictionaries). */
 fun head(h: Hit): Head? = headLine(h.html)?.let { Head(h.word, it) }
     ?: runCatching { shortMeaning(h.html, h.word) }.getOrDefault("").takeIf { it.isNotBlank() }?.let { Head(h.word, "${h.word} — $it") }
+
+/** A card's lines from one dictionary's [hits] of [word]: the first, then a capitalised word's lower-case headword
+ *  ("Wegen": der Weg, then wegen; at a sentence's start either can be meant). */
+fun readings(hits: List<Hit>, word: String): List<Hit> =
+    (listOf(hits.first()) + hits.filter { word != word.lowercase() && it.word == word.lowercase() }).distinct()
 
 /** One line of an offline word-by-word gloss: the [word] of the text and its base form's first line, if any. */
 data class Gloss(val word: String, val head: Head?) {

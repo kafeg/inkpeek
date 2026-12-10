@@ -284,16 +284,21 @@ same card for the same text and dictionaries.
   letters: `Haus- und` gives `Haus`). A dashed word goes whole; no dictionary knows it → its dash variants as in step
   2 (the row: the word as written, the variant's line); none → its parts in its place (`half-asleep` → `half`,
   `asleep`). A word already in the list is not repeated. A sentence's first word is looked up in lower case first;
-  any other word takes, in each dictionary, the entry spelled exactly as in the text (a headword or a form in `.syn`)
-  before one that matches only in another case: `aus unruhigen Träumen` → `Traum` (the form `Träumen`), not the verb
-  `träumen`; a word alone on a card keeps the dictionary's order.
+  any other word takes each dictionary's first entry in the order below (`aus unruhigen Träumen` → `Traum`).
+- **Entries of a word in one dictionary**, in this order: the headword spelled as written; a form (`.syn`) spelled as
+  written (`Wegen` → `Weg`, `Träumen` → `Traum`); the headword in lower case of a capitalised word (a sentence's first
+  word: `Verdammt` → `verdammt`); a form of another word (`lag` → `liegen`); the headword in another case (`Lag`).
+  A word card shows the first entry of each dictionary, then, for a capitalised word, its lower-case headword as a line
+  of its own (`Wegen`: `der Weg`, then `wegen`; `Morgen`: `der Morgen`, then `morgen`): at a sentence's start either
+  can be meant.
 
 Cases: `tests/lookup/selection.tsv` (title, query, kind; no dictionary needed) and `tests/lookup/dashes.tsv` (with
 a dictionary). UTF-8, one case a line, `#` a comment, tab-separated:
-`known` (the headwords of one dictionary, `|`-separated; each article `<p class="head">word — x</p>`), `text` (the
-selection), `kind` (`word` / `phrase` / `passage`), `title` (also what translation and AI get), `query` (the text
-looked up and stored), `words` (a word: the headwords shown; a phrase: the word list's words in order; `?` after a word
-no dictionary knows; `|`-separated, empty for none). Every app runs all of them.
+`known` (the headwords of one dictionary, `|`-separated; each article `<p class="head">word — x</p>`; `form>headword`
+is a form in `.syn`), `text` (the selection), `kind` (`word` / `phrase` / `passage`), `title` (also what translation and
+AI get), `query` (the text looked up and stored), `words` (a word: the headwords of the card's lines, in order; a
+phrase: the word list's words in order, a word whose line is another headword (case and dashes aside) as
+`word=headword`; `?` after a word no dictionary knows; `|`-separated, empty for none). Every app runs all of them.
 
 ## Sentence breaks
 Offline translation cuts a text into sentences: an OPUS-MT model with a target tag gets the tag before each one, Hy-MT2

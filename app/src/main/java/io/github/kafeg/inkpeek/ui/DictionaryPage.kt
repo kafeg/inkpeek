@@ -9,6 +9,7 @@ import io.github.kafeg.inkpeek.stardict.Hit
 import io.github.kafeg.inkpeek.stardict.StarDict
 import io.github.kafeg.inkpeek.stardict.answer
 import io.github.kafeg.inkpeek.stardict.book
+import io.github.kafeg.inkpeek.stardict.readings
 import io.github.kafeg.inkpeek.stardict.shortMeaning
 import io.github.kafeg.inkpeek.stardict.Head
 import io.github.kafeg.inkpeek.stardict.headLine
@@ -99,11 +100,11 @@ class DictionaryPage(private val card: CardActivity) {
             if (study != null) { hits.firstOrNull()?.let { studyBlock(p, word, study, it, to) }; return@launch }
             if (card.prefs.cardFull && hits.isNotEmpty() && notReady.isEmpty()) { pages(hits, word, 0, to); return@launch }
             place = ""
-            hits.forEachIndexed { i, (dict, list) ->
+            hits.flatMap { (dict, list) -> readings(list, word).map { dict to it } }.forEachIndexed { i, (dict, h) ->
                 if (i > 0) p.addView(Ink.divider(card))
-                p.addView(Ink.opener(card, Ink.text(card, line(card.prefs, dict, list.first(), word, card.source(dict)), card.size, html = true).apply {
+                p.addView(Ink.opener(card, Ink.text(card, line(card.prefs, dict, h, word, card.source(dict)), card.size, html = true).apply {
                     val q = Ink.dp(card, 6); setPadding(0, q, 0, q); TextActions.selectable(this)
-                }, { article(dict, list, word) { articles(word, to) } }))
+                }, { article(dict, hits.first { it.first == dict }.second, word) { articles(word, to) } }))
             }
             card.scrollBack()
         }
