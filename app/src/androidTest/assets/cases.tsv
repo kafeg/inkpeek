@@ -246,3 +246,9 @@ head	de-ru	Verdammt	verdammt
 head	de-ru	Fertig	fertig
 head	de-ru	Wegen	der Weg
 head	de-en	Wegen	der Weg
+head	tr-ru	evler	ev (мн. evler)
+mean	tr-ru	geliyorum	приходить
+head	tr-ru	İyi	iyi
+mean	tr-en	kitaplar	book
+lang	ru	Bugün hava çok güzel.	tr
+tr	tr-ru	Bugün hava çok güzel.	прекрасн | хорош | красив

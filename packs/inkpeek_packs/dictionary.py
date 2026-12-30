@@ -30,6 +30,8 @@ FORM_LINE = "det-form"  # a determiner's form described by its table: one line a
 # some records write without their hyphen ("-ist" as "ist", a form of "sein").
 AFFIXES = ("suffix", "prefix", "infix", "interfix", "circumfix", "affix")
 NOT_WORDS = {"character", "letter", *AFFIXES}
+# Turkish verbs have no principal parts: en.wiktionary's tables tag person forms as "past" ("gelmek (geldiniz)").
+NO_PARTS = {"tr"}
 
 
 def determiner(tagged, x, y, meaning=lambda lemma: ""):
@@ -72,7 +74,7 @@ def header(word, lemma, x, y):
         if lemma.plural:
             bits.append(f"{lab['pl']} {lemma.plural[0]}")
         return html.escape(head), ", ".join(bits)
-    if lemma.pos == "verb":
+    if lemma.pos == "verb" and x not in NO_PARTS:
         pp = lemma.pp[0] if lemma.pp else ""
         if pp and x == "de" and lemma.aux:
             pp = f"{PERFECT.get(lemma.aux[0], lemma.aux[0])} {pp}"
@@ -119,6 +121,11 @@ def _short(glosses, limit=60):
                     return ", ".join(out)
                 out.append(item)
     return ", ".join(out) or (glosses[0][:limit] if glosses else "")
+
+
+def categories(sense):
+    """A sense's category names (wiktextract writes them as strings or as {"name": …})."""
+    return [c if isinstance(c, str) else c.get("name", "") for c in sense.get("categories") or []]
 
 
 def senses(record):
@@ -186,11 +193,14 @@ def build(x, y, records, grammar, wikdict_base=None, tables=None):
     translation tables (English words) that go first."""
     blocks = {w: list(b) for w, b in (tables or {}).items()}
     stats = {"tables": len(blocks)}
+    # A letter's name given as a noun ("tr:Latin letter names") goes last: Turkish "ve" is "and" before "the letter V".
+    letters = {}
     for r in records:
         ss = senses(r) if r.get("pos") not in NOT_WORDS else None
         if ss:
-            blocks.setdefault(r["word"], []).append((r.get("pos"), ss))
-    stats["wiktionary"] = len(blocks) - stats["tables"]
+            late = all(any(c.endswith(" letter names") for c in categories(s)) for s in r["senses"] if s.get("glosses"))
+            (letters if late else blocks).setdefault(r["word"], []).append((r.get("pos"), ss))
+    stats["wiktionary"] = len(blocks.keys() | letters.keys()) - stats["tables"]
     stats["wikdict"] = 0
     if wikdict_base:
         for w, (gram, tr) in wikdict_articles(wikdict_base).items():
@@ -198,6 +208,8 @@ def build(x, y, records, grammar, wikdict_base=None, tables=None):
                 pos = "noun" if gram.startswith("noun") else "verb" if gram.startswith("verb") else None
                 blocks[w] = [(pos, [(t, []) for t in tr[:8]])]
                 stats["wikdict"] += 1
+    for w, bs in letters.items():
+        blocks[w] = blocks.get(w, []) + bs
     # A determiner's form ("das", "dem") gets its own description first, unless its own article is one already.
     dets = {w: _short([ss[0][0] for p, ss in bs if p in DETERMINERS and ss]) for w, bs in blocks.items()}
     for f, tagged in grammar.tagged.items():
