@@ -17,6 +17,10 @@ data class Hit(val word: String, val html: String)
 fun normKey(s: String): String =
     Normalizer.normalize(s, Normalizer.Form.NFC).replace("­", "").trim().lowercase(Locale.ROOT)
 
+/** The key with Turkish capitals, tried when [normKey]'s finds nothing: "İyi" is iyi and "Işık" ışık (not i̇yi, işık). */
+fun turkishKey(s: String): String? =
+    if ('İ' in s || 'I' in s) normKey(s.replace('İ', 'i').replace('I', 'ı')) else null
+
 /** NFC, no soft hyphen, each run of whitespace one space, trimmed: a phrase as the card shows it and translation gets it. */
 fun spaced(s: String): String = Normalizer.normalize(s, Normalizer.Form.NFC).replace("­", "").replace(Regex("\\s+"), " ").trim()
 
@@ -174,14 +178,19 @@ class StarDict(ifoFile: File, workRoot: File) {
     /** [ready]: just checked by the caller (a phrase's words do not stat the files again for each lookup). */
     fun lookup(query: String, ready: Boolean = false): List<Hit> {
         if (!ready) prepare()
-        val key = normKey(query); if (key.isEmpty()) return emptyList()
+        var key = normKey(query); if (key.isEmpty()) return emptyList()
         val m = mapped(); val n = m.getInt(4); val blob = 8 + 4 * n
         fun keyAt(i: Int): String { val p = blob + m.getInt(8 + 4 * i); return str(m, p + 2, m.getShort(p).toInt() and 0xFFFF) }
-        var lo = 0; var hi = n - 1; var first = -1
-        while (lo <= hi) {
-            val mid = (lo + hi) ushr 1; val c = keyAt(mid).compareTo(key)
-            if (c < 0) lo = mid + 1 else { if (c == 0) first = mid; hi = mid - 1 }
+        fun firstOf(k: String): Int {
+            var lo = 0; var hi = n - 1; var first = -1
+            while (lo <= hi) {
+                val mid = (lo + hi) ushr 1; val c = keyAt(mid).compareTo(k)
+                if (c < 0) lo = mid + 1 else { if (c == 0) first = mid; hi = mid - 1 }
+            }
+            return first
         }
+        var first = firstOf(key)
+        if (first < 0) turkishKey(query)?.let { k -> first = firstOf(k); key = k }
         if (first < 0) return emptyList()
         // All entries for the key (cheap: headwords only), then the best 8 get their articles read.
         // Order: the word as written (same case) > a form spelled as written ("Wegen" is der Weg's, before "wegen") > a

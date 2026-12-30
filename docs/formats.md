@@ -291,6 +291,8 @@ same card for the same text and dictionaries.
   A word card shows the first entry of each dictionary, then, for a capitalised word, its lower-case headword as a line
   of its own (`Wegen`: `der Weg`, then `wegen`; `Morgen`: `der Morgen`, then `morgen`): at a sentence's start either
   can be meant.
+- **Turkish capitals**: the key is `normKey` (Java's root locale: `İ` → `i̇`, `I` → `i`); when it finds nothing in a
+  dictionary and the word has `İ` or `I`, the key of the word with `İ` → `i` and `I` → `ı` (`İyi` → `iyi`, `Işık` → `ışık`).
 
 Cases: `tests/lookup/selection.tsv` (title, query, kind; no dictionary needed) and `tests/lookup/dashes.tsv` (with
 a dictionary). UTF-8, one case a line, `#` a comment, tab-separated:
