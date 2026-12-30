@@ -31,6 +31,7 @@ aus|Traum|träumen|Träumen>Traum	aus Träumen	phrase	aus Träumen	aus Träumen	
 # Turkish capitals: İ is i and I is ı ("İyi" → iyi, "Işık" → ışık); the root locale's key (i̇yi, işık) first.
 iyi	İyi	word	İyi	İyi	iyi
 ışık	Işık	word	Işık	Işık	ışık
+iyi	İyi	word	İyi	İyi	iyi
 İstanbul	İstanbul	word	İstanbul	İstanbul	İstanbul
 I|ı	I	word	I	I	I
 iyi|insan	İyi insan.	phrase	İyi insan.	İyi insan.	İyi=iyi|insan

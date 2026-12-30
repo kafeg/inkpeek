@@ -18,8 +18,8 @@ fun normKey(s: String): String =
     Normalizer.normalize(s, Normalizer.Form.NFC).replace("­", "").trim().lowercase(Locale.ROOT)
 
 /** The key with Turkish capitals, tried when [normKey]'s finds nothing: "İyi" is iyi and "Işık" ışık (not i̇yi, işık). */
-fun turkishKey(s: String): String? =
-    if ('İ' in s || 'I' in s) normKey(s.replace('İ', 'i').replace('I', 'ı')) else null
+fun turkishKey(s: String): String? = Normalizer.normalize(s, Normalizer.Form.NFC)
+    .let { n -> if ('İ' in n || 'I' in n) normKey(n.replace('İ', 'i').replace('I', 'ı')) else null }
 
 /** NFC, no soft hyphen, each run of whitespace one space, trimmed: a phrase as the card shows it and translation gets it. */
 fun spaced(s: String): String = Normalizer.normalize(s, Normalizer.Form.NFC).replace("­", "").replace(Regex("\\s+"), " ").trim()
