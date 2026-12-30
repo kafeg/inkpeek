@@ -79,7 +79,16 @@
    "uk-es",
    "uk-it",
    "uk-pt",
-   "uk-pl"
+   "uk-pl",
+   "tr-de",
+   "tr-en",
+   "tr-ru",
+   "tr-fr",
+   "tr-es",
+   "tr-it",
+   "tr-pt",
+   "tr-pl",
+   "tr-uk"
   ],
   "template": "<｜hy_begin▁of▁sentence｜><｜hy_User｜>Translate the following {from} text into {to}. Note that you should only output the translated result without any additional explanation:\n\n{text}<｜hy_Assistant｜>",
   "names": {
@@ -91,7 +100,8 @@
    "it": "Italian",
    "pt": "Portuguese",
    "pl": "Polish",
-   "uk": "Ukrainian"
+   "uk": "Ukrainian",
+   "tr": "Turkish"
   },
   "ram_mb": 5000,
   "cpu": [
