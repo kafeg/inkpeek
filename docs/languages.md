@@ -22,39 +22,41 @@ Wiktionary has few Russian articles); **experimental** — below, for a language
 <!-- packs:begin -->
 | pair (book → answers) | top-5,000 coverage, label | dictionary | where the articles come from | offline translation (Mozilla model) | download |
 |---|---|---|---|---|---|
-| Bulgarian → English | **82%** basic | 23,828 words, 137,329 forms | 21,253 from English Wiktionary; 2,575 from WikDict | Bulgarian → English (base-memory 3.0) | 28 MB |
-| Czech → English | **85%** basic | 52,837 words, 359,930 forms | 46,906 from English Wiktionary; 5,931 from WikDict | Czech → English (base-memory 3.0) | 30 MB |
-| Danish → English | **87%** full | 26,159 words, 112,120 forms | 24,445 from English Wiktionary; 1,714 from WikDict | Danish → English (tiny 3.0) | 18 MB |
-| German → English | **93%** full | 124,694 words, 380,477 forms | 90,522 from English Wiktionary; 34,172 from WikDict | German → English (base-memory 3.0) | 39 MB |
-| Spanish → English | **93%** full | 111,500 words, 1,042,160 forms | 107,891 from English Wiktionary; 3,609 from WikDict | Spanish → English (base-memory 3.0) | 37 MB |
-| Finnish → English | **94%** full | 186,495 words, 18,258,880 forms | 173,455 from English Wiktionary; 13,040 from WikDict | Finnish → English (base-memory 3.0) | 82 MB |
-| French → English | **92%** full | 165,254 words, 328,414 forms | 93,159 from English Wiktionary; 72,095 from WikDict | French → English (base-memory 3.0) | 37 MB |
-| Hungarian → English | **81%** basic | 37,803 words, 900,812 forms | 37,803 from English Wiktionary | Hungarian → English (base-memory 3.1) | 32 MB |
-| Italian → English | **89%** full | 157,482 words, 821,421 forms | 154,817 from English Wiktionary; 2,665 from WikDict | Italian → English (base-memory 3.0) | 37 MB |
-| Dutch → English | **90%** full | 86,166 words, 122,932 forms | 67,407 from English Wiktionary; 18,759 from WikDict | Dutch → English (base-memory 3.0) | 34 MB |
-| Polish → English | **93%** full | 104,434 words, 854,814 forms | 90,389 from English Wiktionary; 14,045 from WikDict | Polish → English (base-memory 3.0) | 36 MB |
-| Portuguese → English | **88%** full | 75,078 words, 344,218 forms | 73,017 from English Wiktionary; 2,061 from WikDict | Portuguese → English (base-memory 3.0) | 32 MB |
-| Romanian → English | **68%** basic | 98,049 words, 404,721 forms | 98,049 from English Wiktionary | Romanian → English (tiny 3.0) | 21 MB |
-| Russian → English | **92%** full | 77,198 words, 505,749 forms | 57,406 from English Wiktionary; 19,792 from WikDict | Russian → English (base-memory 3.1) | 38 MB |
-| Swedish → English | **93%** full | 68,850 words, 304,960 forms | 58,157 from English Wiktionary; 10,693 from WikDict | Swedish → English (tiny 3.0) | 22 MB |
-| Ukrainian → English | **58%** experimental | 29,497 words, 267,928 forms | 29,497 from English Wiktionary | Ukrainian → English (tiny 3.0) | 19 MB |
-| English → German | **94%** full | 72,130 words, 62,185 forms | 67,705 from English Wiktionary's translation tables; 3,950 from German Wiktionary; 475 from WikDict | English → German (base-memory 3.0) | 38 MB |
-| Russian → German | **68%** basic | 24,360 words, 137,673 forms | 1,497 from German Wiktionary; 22,863 from WikDict | Russian → English → German (base-memory 3.0, base-memory 3.1) | 57 MB |
-| English → Spanish | **97%** full | 68,557 words, 62,046 forms | 62,872 from English Wiktionary's translation tables; 5,047 from Spanish Wiktionary; 638 from WikDict | English → Spanish (base-memory 3.0) | 37 MB |
-| English → French | **98%** full | 131,822 words, 83,642 forms | 72,059 from English Wiktionary's translation tables; 59,371 from French Wiktionary; 392 from WikDict | English → French (base-memory 3.0) | 42 MB |
-| English → Italian | **94%** full | 61,305 words, 56,844 forms | 51,462 from English Wiktionary's translation tables; 9,365 from Italian Wiktionary; 478 from WikDict | English → Italian (base-memory 3.0) | 38 MB |
-| English → Polish | **99%** full | 110,727 words, 82,691 forms | 67,298 from English Wiktionary's translation tables; 43,215 from Polish Wiktionary; 214 from WikDict | English → Polish (base-memory 3.0) | 39 MB |
-| English → Portuguese | **93%** full | 57,902 words, 54,405 forms | 52,706 from English Wiktionary's translation tables; 4,028 from Portuguese Wiktionary; 1,168 from WikDict | English → Portuguese (base-memory 3.0) | 37 MB |
-| German → Russian | **89%** full | 93,836 words, 321,070 forms | 83,779 from Russian Wiktionary; 10,057 from WikDict | German → English → Russian (base 3.0, base-memory 3.0) | 68 MB |
-| English → Russian | **98%** full | 94,664 words, 77,351 forms | 59,260 from English Wiktionary's translation tables; 34,942 from Russian Wiktionary; 462 from WikDict | English → Russian (base 3.0) | 48 MB |
-| Spanish → Russian | **86%** full | 21,857 words, 233,408 forms | 15,667 from Russian Wiktionary; 6,190 from WikDict | Spanish → English → Russian (base 3.0, base-memory 3.0) | 61 MB |
-| French → Russian | **86%** full | 36,217 words, 109,621 forms | 20,817 from Russian Wiktionary; 15,400 from WikDict | French → English → Russian (base 3.0, base-memory 3.0) | 63 MB |
-| Italian → Russian | **75%** basic | 22,677 words, 183,963 forms | 15,726 from Russian Wiktionary; 6,951 from WikDict | Italian → English → Russian (base 3.0, base-memory 3.0) | 62 MB |
-| Dutch → Russian | **73%** basic | 20,111 words, 37,564 forms | 11,486 from Russian Wiktionary; 8,625 from WikDict | Dutch → English → Russian (base 3.0, base-memory 3.0) | 62 MB |
-| Polish → Russian | **89%** full | 37,609 words, 258,593 forms | 18,764 from Russian Wiktionary; 18,845 from WikDict | Polish → English → Russian (base 3.0, base-memory 3.0) | 62 MB |
-| Portuguese → Russian | **74%** basic | 17,907 words, 86,811 forms | 12,767 from Russian Wiktionary; 5,140 from WikDict | Portuguese → English → Russian (base 3.0, base-memory 3.0) | 59 MB |
+| Bulgarian → English | **82%** basic | 23,645 words, 137,225 forms | 21,048 from English Wiktionary; 2,597 from WikDict | Bulgarian → English (base-memory 3.0) | 28 MB |
+| Czech → English | **85%** basic | 52,768 words, 359,227 forms | 46,545 from English Wiktionary; 6,223 from WikDict | Czech → English (base-memory 3.0) | 30 MB |
+| Danish → English | **87%** full | 25,957 words, 111,708 forms | 24,161 from English Wiktionary; 1,796 from WikDict | Danish → English (tiny 3.0) | 18 MB |
+| German → English | **93%** full | 126,581 words, 385,073 forms | 89,963 from English Wiktionary; 36,448 from WikDict | German → English (base-memory 3.0) | 40 MB |
+| Spanish → English | **93%** full | 110,771 words, 1,040,750 forms | 107,213 from English Wiktionary; 3,558 from WikDict | Spanish → English (base-memory 3.0) | 37 MB |
+| Finnish → English | **94%** full | 186,157 words, 18,236,601 forms | 172,977 from English Wiktionary; 13,180 from WikDict | Finnish → English (base-memory 3.0) | 82 MB |
+| French → English | **92%** full | 165,906 words, 328,136 forms | 92,440 from English Wiktionary; 73,466 from WikDict | French → English (base-memory 3.0) | 37 MB |
+| Hungarian → English | **81%** basic | 36,819 words, 892,988 forms | 36,819 from English Wiktionary | Hungarian → English (base-memory 3.1) | 32 MB |
+| Italian → English | **90%** full | 156,547 words, 820,778 forms | 153,843 from English Wiktionary; 2,704 from WikDict | Italian → English (base-memory 3.0) | 37 MB |
+| Dutch → English | **90%** full | 86,040 words, 122,770 forms | 66,951 from English Wiktionary; 19,089 from WikDict | Dutch → English (base-memory 3.0) | 34 MB |
+| Polish → English | **93%** full | 104,226 words, 851,873 forms | 89,673 from English Wiktionary; 14,553 from WikDict | Polish → English (base-memory 3.0) | 36 MB |
+| Portuguese → English | **89%** full | 74,449 words, 343,656 forms | 72,373 from English Wiktionary; 2,076 from WikDict | Portuguese → English (base-memory 3.0) | 32 MB |
+| Romanian → English | **70%** basic | 97,749 words, 404,460 forms | 97,749 from English Wiktionary | Romanian → English (tiny 3.0) | 21 MB |
+| Russian → English | **92%** full | 76,997 words, 504,085 forms | 56,969 from English Wiktionary; 20,028 from WikDict | Russian → English (base-memory 3.1) | 38 MB |
+| Swedish → English | **93%** full | 68,616 words, 304,765 forms | 57,784 from English Wiktionary; 10,832 from WikDict | Swedish → English (tiny 3.0) | 22 MB |
+| Turkish → English | **77%** basic | 32,093 words, 1,572,773 forms | 26,428 from English Wiktionary; 5,667 from WikDict | Turkish → English (tiny 3.0) | 23 MB |
+| Ukrainian → English | **57%** experimental | 29,006 words, 265,382 forms | 29,006 from English Wiktionary | Ukrainian → English (tiny 3.0) | 19 MB |
+| English → German | **94%** full | 72,094 words, 62,475 forms | 67,705 from English Wiktionary's translation tables; 3,913 from German Wiktionary; 476 from WikDict | English → German (base-memory 3.0) | 38 MB |
+| Russian → German | **67%** basic | 24,260 words, 136,683 forms | 1,428 from German Wiktionary; 22,832 from WikDict | Russian → English → German (base-memory 3.0, base-memory 3.1) | 57 MB |
+| English → Spanish | **96%** full | 68,871 words, 62,451 forms | 62,872 from English Wiktionary's translation tables; 5,384 from Spanish Wiktionary; 615 from WikDict | English → Spanish (base-memory 3.0) | 37 MB |
+| English → French | **98%** full | 131,686 words, 84,015 forms | 72,059 from English Wiktionary's translation tables; 59,089 from French Wiktionary; 538 from WikDict | English → French (base-memory 3.0) | 42 MB |
+| English → Italian | **94%** full | 61,430 words, 57,321 forms | 51,462 from English Wiktionary's translation tables; 9,460 from Italian Wiktionary; 508 from WikDict | English → Italian (base-memory 3.0) | 38 MB |
+| English → Polish | **99%** full | 110,827 words, 83,128 forms | 67,298 from English Wiktionary's translation tables; 43,150 from Polish Wiktionary; 379 from WikDict | English → Polish (base-memory 3.0) | 39 MB |
+| English → Portuguese | **93%** full | 57,812 words, 54,807 forms | 52,706 from English Wiktionary's translation tables; 3,977 from Portuguese Wiktionary; 1,129 from WikDict | English → Portuguese (base-memory 3.0) | 37 MB |
+| German → Russian | **89%** full | 94,417 words, 322,472 forms | 83,657 from Russian Wiktionary; 10,578 from WikDict | German → English → Russian (base 3.0, base-memory 3.0) | 68 MB |
+| English → Russian | **98%** full | 94,790 words, 77,798 forms | 59,260 from English Wiktionary's translation tables; 35,037 from Russian Wiktionary; 493 from WikDict | English → Russian (base 3.0) | 48 MB |
+| Spanish → Russian | **87%** full | 22,216 words, 239,537 forms | 15,744 from Russian Wiktionary; 6,472 from WikDict | Spanish → English → Russian (base 3.0, base-memory 3.0) | 61 MB |
+| French → Russian | **86%** full | 36,624 words, 110,320 forms | 20,831 from Russian Wiktionary; 15,793 from WikDict | French → English → Russian (base 3.0, base-memory 3.0) | 63 MB |
+| Italian → Russian | **76%** basic | 23,032 words, 188,035 forms | 15,825 from Russian Wiktionary; 7,207 from WikDict | Italian → English → Russian (base 3.0, base-memory 3.0) | 62 MB |
+| Dutch → Russian | **74%** basic | 20,629 words, 38,346 forms | 11,562 from Russian Wiktionary; 9,067 from WikDict | Dutch → English → Russian (base 3.0, base-memory 3.0) | 62 MB |
+| Polish → Russian | **89%** full | 37,843 words, 259,624 forms | 18,843 from Russian Wiktionary; 19,000 from WikDict | Polish → English → Russian (base 3.0, base-memory 3.0) | 62 MB |
+| Portuguese → Russian | **75%** basic | 18,037 words, 87,752 forms | 12,840 from Russian Wiktionary; 5,197 from WikDict | Portuguese → English → Russian (base 3.0, base-memory 3.0) | 59 MB |
+| Turkish → Russian | **71%** basic | 27,402 words, 1,088,828 forms | 24,747 from Russian Wiktionary; 2,655 from WikDict | Turkish → English → Russian (base 3.0, tiny 3.0) | 52 MB |
 
-<sub>Packs of 2026-10-23; table made by [`packs/report.py`](../packs/report.py). Download: the dictionary, the models of the route (shared between pairs) and language identification (1 MB).</sub>
+<sub>Packs of 2026-12-30; table made by [`packs/report.py`](../packs/report.py). Download: the dictionary, the models of the route (shared between pairs) and language identification (1 MB).</sub>
 <!-- packs:end -->
 
 Grammar of the book languages (the first line of every article and the forms that lead to it):

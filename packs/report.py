@@ -12,13 +12,11 @@ import json
 import os
 import zipfile
 
-from build import FREQ, MIN_DIRECT, fetch
+from build import FREQ, MIN_DIRECT, SOURCES, fetch
 from inkpeek_packs import related
 
 ASSETS = "https://github.com/kafeg/inkpeek/releases/download/packs/"
-NAMES = {"en": "English", "de": "German", "ru": "Russian", "fr": "French", "es": "Spanish", "it": "Italian",
-         "pt": "Portuguese", "pl": "Polish", "nl": "Dutch", "uk": "Ukrainian",
-         "cs": "Czech", "bg": "Bulgarian", "fi": "Finnish", "hu": "Hungarian", "sv": "Swedish", "da": "Danish", "ro": "Romanian"}
+NAMES = SOURCES["languages"]
 BEGIN, END = "<!-- packs:begin -->", "<!-- packs:end -->"
 
 
