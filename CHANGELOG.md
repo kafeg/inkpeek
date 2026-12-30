@@ -4,6 +4,11 @@ What changed for people who use InkPeek. The version is `<major>.<minor>.<commit
 count, so every release has its own.
 
 ## 0.8 — 2026-10-25
+### 0.8.291 — 2026-12-30
+- Turkish: language packs Turkish → Russian and Turkish → English (Settings → Languages → Download packs…): a
+  dictionary that knows a word's forms ("evler" → ev, "geliyorum" → gelmek), offline translation through English, and
+  AI translation by the Hy-MT2 model.
+- Turkish words with a capital İ or I at the start of a sentence are found: "İyi" opens iyi, "Ilık" ılık.
 ### 0.8.283 — 2026-12-10
 - A capitalized noun form inside a sentence opens its noun first: "Wegen" shows der Weg, then the word wegen on a second
   line ("Morgen": der Morgen, then morgen).

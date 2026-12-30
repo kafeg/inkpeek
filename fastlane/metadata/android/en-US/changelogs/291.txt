@@ -1,0 +1,1 @@
+Turkish packs: Turkish → Russian and Turkish → English (dictionary with word forms, offline and AI translation). Capital İ and I at the start of a sentence are found ("İyi" → iyi).
